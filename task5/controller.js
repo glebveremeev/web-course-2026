@@ -33,8 +33,11 @@ function showSequence() {
             return;
         }
 
-        const index = state.sequence[i];
-        setPadActive(index, true);
+       const index = state.sequence[i];
+setPadActive(index, true);
+
+const frequencies = [330, 260, 390, 520];
+playBeep(frequencies[index]);
 
         schedule(() => {
             setPadActive(index, false);
@@ -47,12 +50,43 @@ function showSequence() {
     schedule(next, CONFIG.SHOW_DELAY);
 }
 
+let audioContext;
+
+function playBeep(frequency = 440) {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.12, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.18);
+}
+
 function handlePadClick(e) {
     if (!state.isWaiting || state.isShowing || state.isGameOver) return;
 
     const pad = e.currentTarget;
     const index = Number(pad.dataset.index);
-
+    const frequencies = [330, 260, 390, 520];
+    playBeep(frequencies[index]);
     setPadActive(index, true);
     schedule(() => setPadActive(index, false), CONFIG.ACTIVE_DURATION);
 
