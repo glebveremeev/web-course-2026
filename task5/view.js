@@ -1,39 +1,27 @@
+
 export const pads = document.querySelectorAll('.pad');
-export const startBtn = document.getElementById('start-btn');
-export const levelEl = document.getElementById('level');
-export const bestEl = document.getElementById('best');
-export const message = document.getElementById('message');
-export const AudioContext = window.AudioContext || window.webkitAudioContext;
 
-let audioCtx = null;
+export const startBtn = document.querySelector('#start-btn');
 
-export function playSound() {
- if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-const oscillator = audioCtx.createOscillator();
-oscillator.type = 'square';
-oscillator.frequansy.value = 600;
-oscillator.connect(audioCtx.destination);
-oscillator.start();
-oscillator.stop(audioCtx.currentTime + 0.1);
+const levelElement = document.querySelector('#level');
+const bestElement = document.querySelector('#best');
+const messageElement = document.querySelector('#message');
 
-export function showMessage(text, type = '') {
-    message.textContent = text;
-    message.className = 'message' + (type ? ' ' + type : '');
+export function showMessage(message, type = '') {
+    messageElement.textContent = message;
+    messageElement.className = `message ${type}`;
 }
 
 export function updateLevel(level) {
-    levelEl.textContent = level;
+    levelElement.textContent = level;
 }
 
 export function updateBest(best) {
-    bestEl.textContent = best;
+    bestElement.textContent = best;
 }
 
 export function setPadActive(index, active) {
-    const pad = pads[index];
-    if (!pad) return;
-    pad.classList.toggle('active', active);
+    pads[index].classList.toggle('active', active);
 }
 
 export function clearAllPads() {
@@ -41,13 +29,10 @@ export function clearAllPads() {
 }
 
 export function enablePads(enabled) {
-    pads.forEach(pad => {
-        pad.disabled = !enabled;
-        if (!enabled) pad.classList.remove('active');
-    });
+    pads.forEach(pad => pad.disabled = !enabled);
 }
 
-export function disableStartBtn(disabled, text = '') {
+export function disableStartBtn(disabled, text) {
     startBtn.disabled = disabled;
-    if (text) startBtn.textContent = text;
+    startBtn.textContent = text;
 }
