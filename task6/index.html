@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Змейка — лабораторная работа №6</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/controller.js"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game__header">
+      <div>
+        <p class="eyebrow">Лабораторная работа №6</p>
+        <h1>Змейка</h1>
+        <p class="subtitle">Собирай яблоки и не врезайся в стены или себя.</p>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span class="score-card__label">Счёт</span>
+        <strong id="score">0</strong>
+      </div>
+    </header>
+
+    <section class="board-wrap" aria-label="Игровое поле">
+      <canvas id="game-canvas" width="400" height="400" aria-label="Игра Змейка"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="overlay__panel">
+          <h2 id="overlay-title">Готов играть?</h2>
+          <p id="overlay-text">Нажми кнопку, чтобы начать.</p>
+          <button id="restart-button" type="button">Начать игру</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <p>Управление: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></p>
+      <button class="secondary-button" id="pause-button" type="button" disabled>Пауза</button>
+    </div>
+    <p class="hint">На телефоне или планшете используй кнопки ниже.</p>
+    <div class="touch-controls" aria-label="Сенсорное управление">
+      <button type="button" data-direction="up" aria-label="Вверх">↑</button>
+      <div>
+        <button type="button" data-direction="left" aria-label="Влево">←</button>
+        <button type="button" data-direction="down" aria-label="Вниз">↓</button>
+        <button type="button" data-direction="right" aria-label="Вправо">→</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
