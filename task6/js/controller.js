@@ -2,7 +2,6 @@
 
 import { GameModel } from './model.js';
 import { GameView } from './view.js';
-
 const MOVE_INTERVAL = 145;
 
 class GameController {

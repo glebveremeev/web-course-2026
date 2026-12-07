@@ -9,6 +9,7 @@ export class GameView {
   #overlayText;
   #restartButton;
   #pauseButton;
+#livesElement;
 
   constructor() {
     this.#canvas = document.querySelector('#game-canvas');
@@ -19,6 +20,7 @@ export class GameView {
     this.#overlayText = document.querySelector('#overlay-text');
     this.#restartButton = document.querySelector('#restart-button');
     this.#pauseButton = document.querySelector('#pause-button');
+this.#livesElement = document.querySelector('#lives');
   }
 
   get canvasSize() {
@@ -49,6 +51,8 @@ export class GameView {
     this.#drawApple(ctx, state.apple, cellSize);
     this.#drawSnake(ctx, state.snake, state.direction, cellSize);
     this.#scoreElement.textContent = state.score;
+this.#livesElement.textContent =
+  'Жизни: ' + '❤️'.repeat(state.lives) + '🖤'.repeat(3 - state.lives);
   }
 
   #drawGrid(ctx, cellSize) {
