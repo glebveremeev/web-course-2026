@@ -1,5 +1,6 @@
 // MODEL: состояние игры и правила её работы.
 // Все данные хранятся внутри объекта модели, а не в глобальных переменных.
+#wallReversalsLeft = 3;
 
 const CELL_COUNT = 20;
 
@@ -34,6 +35,7 @@ export class GameModel {
     this.#score = 0;
     this.#gameOver = false;
     this.#apple = this.#spawnApple();
+    this.#wallReversalsLeft = 3;
   }
 
   getState() {
@@ -43,6 +45,7 @@ export class GameModel {
       apple: this.#apple ? { ...this.#apple } : null,
       score: this.#score,
       gameOver: this.#gameOver
+wallReversalsLeft: this.#wallReversalsLeft
     };
   }
 
@@ -71,10 +74,32 @@ export class GameModel {
       newHead.y === this.#apple.y
     );
 
-    if (this.#checkCollision(newHead, willEat)) {
-      this.#gameOver = true;
-      return;
-    }
+    if (
+  newHead.x < 0 || newHead.x >= CELL_COUNT ||
+  newHead.y < 0 || newHead.y >= CELL_COUNT
+) {
+  if (this.#wallReversalsLeft > 0) {
+    this.#wallReversalsLeft -= 1;
+
+    this.#snake.reverse();
+
+    this.#direction = {
+      x: -this.#direction.x,
+      y: -this.#direction.y
+    };
+
+    this.#nextDirection = this.#direction;
+    return;
+  }
+
+  this.#gameOver = true;
+  return;
+}
+
+if (this.#checkCollision(newHead, willEat)) {
+  this.#gameOver = true;
+  return;
+}
 
     this.#snake.unshift(newHead);
 
