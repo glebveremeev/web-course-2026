@@ -1,0 +1,94 @@
+export function createPostsView() {
+    const postsList = document.querySelector("#posts-list");
+    const searchInput = document.querySelector("#search-input");
+    const status = document.querySelector("#status");
+    const retryButton = document.querySelector("#retry-button");
+    const sentinel = document.querySelector("#sentinel");
+
+    function renderPosts(posts) {
+        postsList.replaceChildren();
+
+        if (posts.length === 0) {
+            const message = document.createElement("p");
+
+            message.className = "empty-message";
+            message.textContent = "Посты не найдены.";
+
+            postsList.append(message);
+            return;
+        }
+
+        posts.forEach(post => {
+            const card = document.createElement("article");
+            card.className = "post-card";
+
+            const author = document.createElement("p");
+            author.className = "post-author";
+            author.textContent = `Автор: ${post.userId} | Пост №${post.id}`;
+
+            const title = document.createElement("h2");
+            title.textContent = post.title;
+
+            const body = document.createElement("p");
+            body.textContent = post.body;
+
+            card.append(author, title, body);
+            postsList.append(card);
+        });
+    }
+
+    function renderStatus(state) {
+        retryButton.hidden = true;
+
+        if (state.error) {
+            status.textContent = `Ошибка загрузки: ${state.error}`;
+            retryButton.hidden = false;
+            return;
+        }
+
+        if (state.isLoading) {
+            status.textContent = "Загрузка...";
+            return;
+        }
+
+        if (!state.hasMore) {
+            status.textContent = "Больше постов нет.";
+            return;
+        }
+
+        status.textContent = `Загружено постов: ${state.total}`;
+    }
+
+    function getSearchValue() {
+        return searchInput.value;
+    }
+
+    function onSearch(callback) {
+        searchInput.addEventListener("input", callback);
+    }
+
+    function onRetry(callback) {
+        retryButton.addEventListener("click", callback);
+    }
+
+    function observeScroll(callback) {
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                callback();
+            }
+        }, {
+            rootMargin: "200px"
+        });
+
+        observer.observe(sentinel);
+    }
+
+    return {
+        renderPosts,
+        renderStatus,
+        getSearchValue,
+        onSearch,
+        onRetry,
+        observeScroll
+    };
+}

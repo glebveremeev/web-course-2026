@@ -1,0 +1,65 @@
+import { createPostsModel } from "./model.js";
+import { createPostsView } from "./view.js";
+
+function createPostsController(model, view) {
+    let searchTimeout = null;
+
+    function render() {
+        const searchText = view.getSearchValue();
+
+        const posts = model.getPosts(searchText);
+        const state = model.getState();
+
+        view.renderPosts(posts);
+        view.renderStatus(state);
+    }
+
+    async function loadNextPage() {
+        const state = model.getState();
+
+        if (state.isLoading || !state.hasMore) {
+            return;
+        }
+
+        view.renderStatus({
+            ...state,
+            isLoading: true,
+            error: null
+        });
+
+        await model.loadPosts();
+
+        render();
+    }
+
+    function handleSearch() {
+        clearTimeout(searchTimeout);
+
+        searchTimeout = setTimeout(() => {
+            render();
+        }, 300);
+    }
+
+    function handleRetry() {
+        loadNextPage();
+    }
+
+    function init() {
+        view.onSearch(handleSearch);
+        view.onRetry(handleRetry);
+        view.observeScroll(loadNextPage);
+
+        loadNextPage();
+    }
+
+    return {
+        init
+    };
+}
+
+const model = createPostsModel();
+const view = createPostsView();
+
+const controller = createPostsController(model, view);
+
+controller.init();

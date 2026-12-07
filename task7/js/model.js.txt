@@ -1,0 +1,77 @@
+const API_URL = "https://jsonplaceholder.typicode.com/posts";
+const POSTS_PER_PAGE = 10;
+
+export function createPostsModel() {
+    let posts = [];
+    let currentPage = 0;
+    let isLoading = false;
+    let hasMore = true;
+    let error = null;
+
+    async function loadPosts() {
+        if (isLoading || !hasMore) {
+            return false;
+        }
+
+        isLoading = true;
+        error = null;
+
+        try {
+            const start = currentPage * POSTS_PER_PAGE;
+
+            const response = await fetch(
+                `${API_URL}?_start=${start}&_limit=${POSTS_PER_PAGE}`
+            );
+
+            if (!response.ok) {
+                throw new Error(`Ошибка сервера: ${response.status}`);
+            }
+
+            const newPosts = await response.json();
+
+            posts = [...posts, ...newPosts];
+
+            currentPage++;
+
+            if (newPosts.length < POSTS_PER_PAGE) {
+                hasMore = false;
+            }
+
+            return true;
+
+        } catch (err) {
+            error = err.message;
+            return false;
+
+        } finally {
+            isLoading = false;
+        }
+    }
+
+    function getPosts(searchText = "") {
+        const query = searchText.trim().toLowerCase();
+
+        if (!query) {
+            return [...posts];
+        }
+
+        return posts.filter(post =>
+            post.title.toLowerCase().includes(query)
+        );
+    }
+
+    function getState() {
+        return {
+            isLoading,
+            hasMore,
+            error,
+            total: posts.length
+        };
+    }
+
+    return {
+        loadPosts,
+        getPosts,
+        getState
+    };
+}
