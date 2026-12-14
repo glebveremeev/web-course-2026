@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лента постов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Лента постов</h1>
+    <input id="search" class="search" type="search" placeholder="Поиск по заголовку...">
+  </header>
+
+  <main class="main">
+    <section id="posts" class="posts"></section>
+
+    <p id="empty" class="status" hidden>Среди загруженных постов ничего не найдено</p>
+    <p id="loader" class="status" hidden><span class="spinner"></span> Загрузка…</p>
+    <div id="error" class="status status--error" hidden>
+      <p id="error-text"></p>
+      <button id="retry" class="retry" type="button">Повторить</button>
+    </div>
+    <p id="end" class="status" hidden>Больше постов нет</p>
+
+    <div id="sentinel"></div>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
