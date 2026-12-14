@@ -1,4 +1,4 @@
-// VIEW: всё, что связано с DOM. Данные сюда приходят аргументами.
+
 
 function createCard(post) {
   const card = document.createElement('article');

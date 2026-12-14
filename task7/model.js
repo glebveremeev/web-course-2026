@@ -1,4 +1,4 @@
-// MODEL: данные и работа с сервером. Ничего не знает про DOM.
+// MODEL: данные и работа с сервером.
 
 const API_URL = 'https://jsonplaceholder.typicode.com/posts';
 const N_PER_FETCH = 10; // сколько постов грузим за один запрос
