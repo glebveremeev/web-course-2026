@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Zen-Money</h1>
+    <button id="theme-toggle" type="button" class="secondary">Тема</button>
+  </header>
+
+  <main class="main">
+    <p id="message" class="message" hidden></p>
+
+    <section class="summary">
+      <div class="summary__item">Доходы <strong id="sum-income" class="income">0.00</strong></div>
+      <div class="summary__item">Расходы <strong id="sum-expense" class="expense">0.00</strong></div>
+      <div class="summary__item">Баланс <strong id="sum-balance">0.00</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">Новая операция</h2>
+      <form id="transaction-form" class="form" novalidate>
+        <input id="amount" type="number" step="0.01" placeholder="Сумма">
+        <select id="type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+        <select id="category"></select>
+        <input id="date" type="date">
+        <input id="comment" type="text" placeholder="Комментарий">
+        <button id="submit-btn" type="submit">Добавить</button>
+        <button id="cancel-btn" type="button" class="secondary" hidden>Отмена</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Новая категория</h2>
+      <form id="category-form" class="form" novalidate>
+        <input id="category-name" type="text" placeholder="Название">
+        <select id="category-type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+        <button type="submit">Создать</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Фильтры</h2>
+      <form id="filters-form" class="form">
+        <select id="filter-category"></select>
+        <select id="filter-type">
+          <option value="">Все типы</option>
+          <option value="expense">Расходы</option>
+          <option value="income">Доходы</option>
+        </select>
+        <label>С <input id="filter-from" type="date"></label>
+        <label>По <input id="filter-to" type="date"></label>
+        <button type="button" id="filter-reset" class="secondary">Сбросить</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Операции</h2>
+      <ul id="transactions" class="list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
